@@ -1,0 +1,345 @@
+/*
+  Base styles for Goldman's personal portfolio. The dark background and dusty
+  gold accents provide a sleek, modern look while maintaining high
+  readability. The layout is responsive across devices, and subtle
+  transitions give feedback without overwhelming the user.
+*/
+
+/* CSS variables to centralize the colour palette */
+:root {
+  --bg-color: #0b0b0b;
+  --panel-color: #141414;
+  --gold-color: #c49a6c;
+  --text-color: #e6e6e6;
+  --muted-color: #999;
+  --accent-hover: #d6b48a;
+  --border-color: rgba(196, 154, 108, 0.3);
+  --max-width: 1100px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Global section styling */
+.section {
+  padding: 4rem 1.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  color: var(--gold-color);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--text-color);
+  font-size: 1rem;
+  max-width: 60ch;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--gold-color);
+  border-radius: 50%;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: rgba(11, 11, 11, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+}
+
+.name-title {
+  display: flex;
+  flex-direction: column;
+}
+.name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold-color);
+  line-height: 1;
+}
+.title {
+  font-size: 0.9rem;
+  color: var(--muted-color);
+  margin-top: 0.2rem;
+}
+
+/* Navigation */
+.site-nav ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+  padding: 0.3rem 0;
+}
+
+.site-nav a:hover {
+  color: var(--gold-color);
+}
+
+/* Contact links on header */
+.contact-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.contact-item {
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--panel-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-item:hover {
+  background-color: var(--gold-color);
+  color: var(--bg-color);
+}
+
+.contact-item svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Hide screen reader text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.profile-image {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hero section */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(135deg, #0f0f0f 0%, #090909 100%);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.profile-placeholder {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top left, #1a1a1a, #0d0d0d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.profile-placeholder .profile-letter {
+  font-size: 5rem;
+  color: var(--gold-color);
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+
+.hero h2 {
+  font-size: 1.5rem;
+  color: var(--muted-color);
+  font-weight: 400;
+  margin-top: -0.5rem;
+}
+
+/* Skills grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--panel-color);
+  padding: 1rem;
+  border-radius: 8px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.skill img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.skill span {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.skill:hover {
+  transform: translateY(-3px);
+  background-color: #181818;
+}
+
+/* Experience list */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.experience-item {
+  background-color: var(--panel-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--gold-color);
+}
+
+.experience-item .meta {
+  font-size: 0.85rem;
+  color: var(--muted-color);
+  margin-bottom: 0.8rem;
+}
+
+/* Education */
+.education-item {
+  background-color: var(--panel-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--gold-color);
+}
+.education-item .meta {
+  font-size: 0.85rem;
+  color: var(--muted-color);
+}
+
+/* Awards */
+.awards ul li {
+  padding-left: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted-color);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-color);
+  background-color: #0a0a0a;
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .site-nav ul {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero h2 {
+    font-size: 1.2rem;
+  }
+  .profile-placeholder {
+    width: 150px;
+    height: 150px;
+  }
+  .profile-placeholder .profile-letter {
+    font-size: 4rem;
+  }
+}
